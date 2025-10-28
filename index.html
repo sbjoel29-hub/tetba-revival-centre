@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TETBA Revival Centre - A Revival of Truth</title>
+    <!-- Importing Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS RESET & GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #4A5568; /* Charcoal Gray */
+            background-color: #FFFFFF;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: #1E2A3A; /* Deep Navy */
+            margin-bottom: 0.5em;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        img {
+            max-width: 100%;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1rem;
+        }
+        .btn-primary {
+            background-color: #B8860B; /* Warm Gold */
+            color: #1E2A3A;
+        }
+        .btn-primary:hover {
+            background-color: #a57909; /* A darker shade of gold */
+        }
+        .btn-secondary {
+            background-color: transparent;
+            color: #F7FAFC; /* Off-White */
+            border: 2px solid #F7FAFC;
+        }
+        .btn-secondary:hover {
+            background-color: #F7FAFC;
+            color: #1E2A3A;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: #1E2A3A; /* Deep Navy */
+            color: #F7FAFC;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo h1 {
+            color: #F7FAFC;
+            font-size: 1.8rem;
+            margin-bottom: 0;
+        }
+        .logo p {
+            font-size: 0.9rem;
+            color: #B8860B; /* Gold */
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        nav li {
+            margin-left: 2rem;
+        }
+        nav a {
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #B8860B; /* Gold on hover */
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(30, 42, 58, 0.7), rgba(30, 42, 58, 0.9)), url('https://images.unsplash.com/photo-1519070994522-88c6b756330e?ixlib=rb-4.0.3') center/cover no-repeat;
+            /* We use a placeholder image from Unsplash. Later, you will replace this with your own. */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #F7FAFC;
+            padding-top: 80px; /* To account for fixed header */
+        }
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: #F7FAFC;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+        .hero-content .tagline {
+            font-size: 1.8rem;
+            color: #B8860B; /* Gold */
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* --- WELCOME SECTION --- */
+        .welcome {
+            padding: 5rem 0;
+            background-color: #F7FAFC; /* Off-White */
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            border-bottom: 3px solid #B8860B;
+            padding-bottom: 0.5rem;
+        }
+        .welcome-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        .welcome-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- SERMON HIGHLIGHT --- */
+        .sermon-highlight {
+            padding: 5rem 0;
+            background-color: #FFFFFF;
+        }
+        .sermon-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        .video-placeholder {
+            background-color: #e2e8f0; /* A light gray */
+            height: 300px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: #4A5568;
+        }
+        .sermon-details h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        .sermon-meta {
+            color: #718096; /* Lighter gray */
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #1E2A3A;
+            color: #F7FAFC;
+            padding: 3rem 0 1.5rem;
+            text-align: center;
+        }
+        .footer-content {
+            margin-bottom: 2rem;
+        }
+        .footer-verse {
+            font-style: italic;
+            margin-top: 1.5rem;
+            color: #B8860B;
+        }
+        .footer-bottom {
+            padding-top: 1.5rem;
+            border-top: 1px solid #4A5568;
+            font-size: 0.9rem;
+            color: #a0aec0;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <h1>TETBA REVIVAL CENTRE</h1>
+                <p>Building & Battling</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="ministries.html">Ministries</a></li>
+                    <li><a href="media.html">Media</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="give.html">Give</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>TETBA REVIVAL CENTRE</h1>
+            <div class="tagline">A Revival of Truth</div>
+            <p>Building up the body of Christ by equipping the saints, and battling for souls in a generation destined for revival.</p>
+            <div class="hero-buttons">
+                <a href="media.html" class="btn btn-primary">WATCH LATEST SERMON</a>
+                <a href="contact.html" class="btn btn-secondary">JOIN US THIS SUNDAY</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WELCOME SECTION -->
+    <section class="welcome">
+        <div class="container">
+            <div class="section-title">
+                <h2>Welcome to TETBA Revival Centre</h2>
+            </div>
+            <div class="welcome-content">
+                <p>A place where the truth of God's Word is proclaimed without compromise, and where every believer is forged into a vessel for His glory. We are a family committed to seeing a genuine revival that transforms hearts, homes, and our nation.</p>
+                <p>Whether you are seeking God for the first time or looking to deepen your walk with Him, you have a home here.</p>
+                <a href="about.html" class="btn btn-primary">Learn More About Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERMON HIGHLIGHT SECTION -->
+    <section class="sermon-highlight">
+        <div class="container">
+            <div class="section-title">
+                <h2>Latest Message</h2>
+            </div>
+            <div class="sermon-container">
+                <div class="video-placeholder">
+                    [Latest Sermon Video Player Will Be Here]
+                </div>
+                <div class="sermon-details">
+                    <h3>The Forged in Fire</h3>
+                    <p class="sermon-meta">By Pastor James Ocheje | March 23, 2025</p>
+                    <p>In this powerful message, Pastor James delves into the process God uses to shape us into His battle axe, refining us through challenges to prepare us for the end-time harvest.</p>
+                    <a href="media.html" class="btn btn-primary" style="margin-top: 1.5rem;">View Full Sermon Library</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p><strong>TETBA Revival Centre</strong></p>
+                <p>Millionaire Quarters Behind Tomato Market, Lafia, Nigeria</p>
+                <p>0806 899 2906 | email@tetbarevival.org</p>
+                <p class="footer-verse">"Thou art my battle axe and weapons of war: for with thee will I break in pieces the nations..." - Jeremiah 51:20</p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TETBA Revival Centre. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

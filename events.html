@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - TETBA Revival Centre</title>
+    <!-- Importing Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS RESET & GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #4A5568; /* Charcoal Gray */
+            background-color: #FFFFFF;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: #1E2A3A; /* Deep Navy */
+            margin-bottom: 0.5em;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        img {
+            max-width: 100%;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1rem;
+        }
+        .btn-primary {
+            background-color: #B8860B; /* Warm Gold */
+            color: #1E2A3A;
+        }
+        .btn-primary:hover {
+            background-color: #a57909; /* A darker shade of gold */
+        }
+        .btn-secondary {
+            background-color: transparent;
+            color: #F7FAFC; /* Off-White */
+            border: 2px solid #F7FAFC;
+        }
+        .btn-secondary:hover {
+            background-color: #F7FAFC;
+            color: #1E2A3A;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: #1E2A3A; /* Deep Navy */
+            color: #F7FAFC;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo h1 {
+            color: #F7FAFC;
+            font-size: 1.8rem;
+            margin-bottom: 0;
+        }
+        .logo p {
+            font-size: 0.9rem;
+            color: #B8860B; /* Gold */
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        nav li {
+            margin-left: 2rem;
+        }
+        nav a {
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #B8860B; /* Gold on hover */
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 40vh;
+            background: linear-gradient(rgba(30, 42, 58, 0.7), rgba(30, 42, 58, 0.9)), url('https://images.unsplash.com/photo-1519070994522-88c6b756330e?ixlib=rb-4.0.3') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #F7FAFC;
+            padding-top: 80px; /* To account for fixed header */
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            color: #F7FAFC;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+        .hero-content .tagline {
+            font-size: 1.5rem;
+            color: #B8860B; /* Gold */
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- EVENTS SECTION --- */
+        .events {
+            padding: 5rem 0;
+            background-color: #F7FAFC; /* Off-White */
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            border-bottom: 3px solid #B8860B;
+            padding-bottom: 0.5rem;
+        }
+        
+        .event-card {
+            background: #FFFFFF;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid #B8860B;
+        }
+        .event-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .event-date {
+            background: #1E2A3A;
+            color: #FFFFFF;
+            padding: 1rem 1.5rem;
+            border-radius: 5px;
+            text-align: center;
+            min-width: 120px;
+        }
+        .event-date .month {
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: block;
+        }
+        .event-date .day {
+            font-size: 2rem;
+            font-weight: 700;
+            display: block;
+            line-height: 1;
+        }
+        .event-info {
+            flex: 1;
+            margin-left: 2rem;
+        }
+        .event-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: #1E2A3A;
+        }
+        .event-meta {
+            color: #718096;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        .event-description {
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        .flyer-link {
+            display: inline-flex;
+            align-items: center;
+            background: #B8860B;
+            color: #1E2A3A;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .flyer-link:hover {
+            background: #a57909;
+            transform: translateY(-2px);
+        }
+        .flyer-link::after {
+            content: "→";
+            margin-left: 8px;
+            font-weight: bold;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #1E2A3A;
+            color: #F7FAFC;
+            padding: 3rem 0 1.5rem;
+            text-align: center;
+        }
+        .footer-content {
+            margin-bottom: 2rem;
+        }
+        .footer-verse {
+            font-style: italic;
+            margin-top: 1.5rem;
+            color: #B8860B;
+        }
+        .footer-bottom {
+            padding-top: 1.5rem;
+            border-top: 1px solid #4A5568;
+            font-size: 0.9rem;
+            color: #a0aec0;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <h1>TETBA REVIVAL CENTRE</h1>
+                <p>Building & Battling</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="ministries.html">Ministries</a></li>
+                    <li><a href="media.html">Media</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="give.html">Give</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Upcoming Events</h1>
+            <div class="tagline">Join Us In Person and In Spirit</div>
+        </div>
+    </section>
+
+    <!-- EVENTS SECTION -->
+    <section class="events">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Event</h2>
+            </div>
+            
+            <div class="event-card">
+                <div class="event-header">
+                    <div class="event-date">
+                        <span class="month">APRIL</span>
+                        <span class="day">12</span>
+                    </div>
+                    <div class="event-info">
+                        <h3>Holy Ghost Service: Night of Encounter</h3>
+                        <div class="event-meta">
+                            <strong>Time:</strong> 5:00 PM | <strong>Location:</strong> TETBA Revival Centre, Lafia
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="event-description">
+                    <p>Experience a powerful night of divine encounter at our Holy Ghost Service. This special gathering is dedicated to seeking God's presence, receiving fresh fire, and witnessing the miraculous. Come expecting your breakthrough, healing, and spiritual transformation as we worship and pray together.</p>
+                    
+                    <p><strong>Theme:</strong> "The Anointing That Breaks Every Yoke"</p>
+                    <p><strong>Special Focus:</strong> Prayer for families, financial breakthrough, and divine healing</p>
+                </div>
+                
+                <a href="https://drive.google.com/file/d/1jikKAKXo4wy48EiZ_o3WwEcr80wzfMdn/view?usp=sharing" target="_blank" class="flyer-link">
+                    View Event Flyer
+                </a>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <p style="font-size: 1.1rem; color: #4A5568; margin-bottom: 1.5rem;">
+                    <strong>More events coming soon!</strong> Stay tuned for our weekly services and special programs.
+                </p>
+                <a href="contact.html" class="btn btn-primary">Get Directions</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p><strong>TETBA Revival Centre</strong></p>
+                <p>Millionaire Quarters Behind Tomato Market, Lafia, Nigeria</p>
+                <p>0806 899 2906 | email@tetbarevival.org</p>
+                <p class="footer-verse">"Thou art my battle axe and weapons of war: for with thee will I break in pieces the nations..." - Jeremiah 51:20</p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TETBA Revival Centre. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
