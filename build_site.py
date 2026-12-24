@@ -2,9 +2,18 @@ from pathlib import Path
 from html import escape
 mark = '<img class="brand-mark" src="assets/tetba-mark.png" alt="" aria-hidden="true">'
 brand = f'<a class="brand" href="index.html">{mark}<span><strong>TETBA</strong><small>Revival Centre</small></span></a>'
-pages = [('index.html','Home'),('about.html','About'),('ministries.html','Services'),('media.html','Media'),('events.html','Events'),('book.html','Book release')]
+pages = [('index.html','Home'),('about.html','About'),('ministries.html','Services'),('media.html','Media'),('events.html','Events'),('book.html','Book release'),('connect.html','Connect')]
 facebook='https://web.facebook.com/Revivalentre/videos/29227564880240404/'
-facebook_page='https://web.facebook.com/Revivalentre'
+facebook_page='https://www.facebook.com/share/1BuzWSTeEX/'
+socials = [
+ ('YouTube','https://youtube.com/@tetbarevivalcenter4225?si=obmCg3Kte2fh9IVn','Subscribe to the channel'),
+ ('Facebook',facebook_page,'Follow the ministry'),
+ ('Instagram','https://www.instagram.com/tetbarevival?igsh=NTE3dDllaTFvaGZv','Follow on Instagram'),
+ ('WhatsApp','https://whatsapp.com/channel/0029VakEhke8PgsEEYkVst2c','Follow the channel'),
+ ('Telegram','https://t.me/tetbarevivalcentre','Download audio messages')
+]
+social_links = ''.join(f'<a href="{url}" target="_blank" rel="noopener noreferrer">{name} ↗</a>' for name,url,desc in socials)
+social_cards = ''.join(f'<article class="card"><span class="tag">{name}</span><h3>{desc}</h3><a class="text-link" href="{url}" target="_blank" rel="noopener noreferrer">Visit {name} ↗</a></article>' for name,url,desc in socials)
 contact='mailto:email@tetbarevival.org'
 phone='tel:+2348068992906'
 maps='https://www.google.com/maps/search/?api=1&query=The+End+Time+Battle+Axe+Revival+Centre+Lafia+Nigeria'
@@ -15,7 +24,7 @@ def shell(name,filename,body):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore The End Time Battle Axe Revival Centre in Lafia, Nigeria, and Revive Us Again! by James Ocheje."><title>{name} | TETBA Revival Centre</title><link rel="icon" type="image/png" href="assets/tetba-icon.png"><link rel="stylesheet" href="site.css"><script src="site-config.js" defer></script><script src="site.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner">{brand}<button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button><nav id="main-nav" class="nav" aria-label="Main navigation">{nav}<a class="nav-cta" href="contact.html">Plan a visit ↗</a></nav></div></header>
 <main id="main">{body}</main>
-<footer class="footer"><div class="wrap"><div class="footer-grid"><div>{brand}<p>The End Time Battle Axe Revival Centre<br>Millionaires Quarters, behind New Tomato Market, Lafia, Nigeria.</p></div><div class="footer-links"><a href="about.html">About</a><a href="book.html">Book release</a><a href="contact.html">Contact</a><a href="give.html">Give</a><a href="https://t.me/tetbarevivalcentre" target="_blank" rel="noopener">Telegram ↗</a><a href="{facebook_page}">Facebook ↗</a></div></div><div class="footer-bottom">© <span id="year">2026</span> TETBA Revival Centre</div></div></footer></body></html>"""
+<footer class="footer"><div class="wrap"><div class="footer-grid"><div>{brand}<p>The End Time Battle Axe Revival Centre<br>Millionaires Quarters, behind New Tomato Market, Lafia, Nigeria.</p></div><div class="footer-links"><a href="about.html">About</a><a href="book.html">Book release</a><a href="contact.html">Contact</a><a href="give.html">Give</a>{social_links}</div></div><div class="footer-bottom">© <span id="year">2026</span> TETBA Revival Centre</div></div></footer></body></html>"""
 def intro(kicker,title,desc):
     return f'<section class="page-intro"><div class="wrap"><div class="eyebrow">{kicker}</div><h1>{title}</h1><p class="lead">{desc}</p></div></section>'
 def save(file,title,body):
@@ -54,9 +63,12 @@ save('ministries.html','Services & Ministry',intro('Church life','Services &amp;
 <section class="section"><div class="wrap"><div class="eyebrow">Archive · 2026</div><h2>eXploits 2026</h2><p class="lead">This earlier flyer is retained for the annual theme, John 14:12. See the current weekly activities above.</p><img class="flyer" src="assets/weekly-activities-2026.webp" alt="eXploits 2026 weekly activities flyer, John 14:12" loading="lazy"></div></section>
 <section class="section soft"><div class="wrap"><div class="eyebrow">Visit information</div><h2>Stay connected</h2><p class="lead">Contact the centre for special arrangements and forthcoming programmes.</p><div class="actions"><a class="button dark" href="contact.html">Contact the centre →</a><a class="button light" href="events.html">Programme archive</a></div></div></section>""")
 save('media.html','Media',intro('Media library','Messages &amp; media','Explore ministry messages and featured publications.')+f"""
+<section class="section"><div class="wrap"><div class="section-heading"><div><div class="eyebrow">Stay connected</div><h2>Find TETBA online</h2></div><a class="text-link" href="connect.html">All social channels →</a></div><div class="cards">{social_cards}</div></div></section>
 <section class="section"><div class="wrap"><div class="card"><span class="tag">Official channel</span><h2>Sermons on Telegram</h2><p class="lead">Access ministry sermons through the official TETBA Revival Centre Telegram channel.</p><div class="actions"><a class="button dark" href="https://t.me/tetbarevivalcentre" target="_blank" rel="noopener">Open Telegram channel ↗</a></div></div></div></section>
 <section class="section"><div class="wrap"><div class="section-heading"><div><div class="eyebrow">Featured message</div><h2>RUACH 2026</h2></div></div><div class="card"><span class="tag">Facebook video</span><h3>Day 5 · Evening Session</h3><p>Dry Bones Shall Live Again · 26 November 2026</p><div class="actions"><a class="button dark" href="{facebook}" target="_blank" rel="noopener">Watch on Facebook ↗</a></div></div></div></section>
 <section class="section soft"><div class="wrap feature-grid"><div class="cover-panel"><img src="assets/revive-c.webp" alt="Revive Us Again! cover" loading="lazy"></div><div class="feature-copy"><span class="tag">Publication</span><h3>Revive Us Again!</h3><p>Explore the book by James Ocheje.</p><div class="actions"><a class="button dark" href="book.html">View book →</a></div></div></div></section>""")
+save('connect.html','Social channels',intro('Connect with us','TETBA social channels','Subscribe, follow and listen through the ministry’s official channels.')+f"""
+<section class="section"><div class="wrap"><div class="cards">{social_cards}</div></div></section>""")
 save('events.html','Events',intro('Gatherings','Events &amp; programmes','Explore past programme listings and contact the centre for upcoming gatherings.')+f"""
 <section class="section"><div class="wrap"><div class="section-heading"><div><div class="eyebrow">Programme archive</div><h2>Special programmes</h2><p>Selected programmes from the ministry’s available listings.</p></div><a class="text-link" href="{facebook_page}" target="_blank" rel="noopener">Ministry Facebook page ↗</a></div>
 <div class="cards"><article class="card"><span class="tag">Recorded session</span><h3>RUACH 2026</h3><p>Day 5 evening session · 26 November 2026</p><p>Theme: Dry Bones Shall Live Again.</p><a class="text-link" href="{facebook}" target="_blank" rel="noopener">Watch session ↗</a></article>
