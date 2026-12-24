@@ -11,4 +11,4 @@ The supplied Facebook share opens a login wall before its description, so the Se
 Pages are static HTML and share `site.css`, `site.js` and `site-config.js`. To update the shared page templates and regenerate the HTML, edit `build_site.py` and run `python build_site.py`. Direct HTML edits will be replaced by regeneration.
 
 Artwork in `assets` comes from the supplied book covers. The phone, email and street description were carried over from the original site. Confirm these details before public launch.
-The current assets/tetba-logo.svg is a provisional flame-and-book mark. Replace it with the official ministry logo when available, and adjust the logo path in build_site.py if using another format.
+The supplied official logo is stored in assets/tetba-official-logo.webp. The header uses a transparent emblem derived from the supplied artwork.

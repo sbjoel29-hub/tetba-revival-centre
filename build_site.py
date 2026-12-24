@@ -1,6 +1,6 @@
 from pathlib import Path
 from html import escape
-mark = '<img class="brand-mark" src="assets/tetba-logo.svg" alt="" aria-hidden="true">'
+mark = '<img class="brand-mark" src="assets/tetba-mark.png" alt="" aria-hidden="true">'
 brand = f'<a class="brand" href="index.html">{mark}<span><strong>TETBA</strong><small>Revival Centre</small></span></a>'
 pages = [('index.html','Home'),('about.html','About'),('ministries.html','Services'),('media.html','Media'),('events.html','Events'),('book.html','Book release')]
 facebook='https://web.facebook.com/Revivalentre/videos/29227564880240404/'
@@ -13,7 +13,7 @@ bookbutton = '<button class="button gold" type="button" data-book>Get the book <
 def shell(name,filename,body):
     nav=''.join(f'<a href="{url}"'+(' aria-current="page"' if url==filename else '')+f'>{label}</a>' for url,label in pages)
     return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore The End Time Battle Axe Revival Centre in Lafia, Nigeria, and Revive Us Again! by James Ocheje."><title>{name} | TETBA Revival Centre</title><link rel="icon" type="image/svg+xml" href="assets/tetba-logo.svg"><link rel="stylesheet" href="site.css"><script src="site-config.js" defer></script><script src="site.js" defer></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore The End Time Battle Axe Revival Centre in Lafia, Nigeria, and Revive Us Again! by James Ocheje."><title>{name} | TETBA Revival Centre</title><link rel="icon" type="image/png" href="assets/tetba-icon.png"><link rel="stylesheet" href="site.css"><script src="site-config.js" defer></script><script src="site.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner">{brand}<button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button><nav id="main-nav" class="nav" aria-label="Main navigation">{nav}<a class="nav-cta" href="contact.html">Plan a visit ↗</a></nav></div></header>
 <main id="main">{body}</main>
 <footer class="footer"><div class="wrap"><div class="footer-grid"><div>{brand}<p>The End Time Battle Axe Revival Centre<br>Millionaire Quarters, behind Tomato Market, Lafia, Nigeria.</p></div><div class="footer-links"><a href="about.html">About</a><a href="book.html">Book release</a><a href="contact.html">Contact</a><a href="give.html">Give</a><a href="{facebook_page}">Facebook ↗</a></div></div><div class="footer-bottom">© <span id="year">2026</span> TETBA Revival Centre</div></div></footer>{dialog}</body></html>"""
