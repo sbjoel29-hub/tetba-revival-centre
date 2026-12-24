@@ -4,7 +4,7 @@ Open index.html in a browser, or run `python -m http.server 8000` in this folder
 
 ## Book purchase link
 
-The supplied Facebook share opens a login wall before its description, so the Selar product URL could not be verified. The Get the book dialog currently offers ministry contact options. Set `selarUrl` in `site-config.js` to the verified HTTPS Selar product URL to enable the purchase button. No rebuild is needed.
+The book buttons open https://selar.com/cq96p167q2. To change the destination, update `site-config.js` and the `bookbutton` link in `build_site.py`, then regenerate the pages.
 
 ## Editing
 
